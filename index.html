@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyPilot 与 LectureMate · AI 学习工具</title>
+  <meta name="description" content="从课堂双语字幕到带出处的课件问答。了解 StudyPilot 和 LectureMate，动手试试引文校验。">
+  <meta property="og:image" content="https://krissirk777.github.io/ai-study-projects/cover.png">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#home" class="brand"><img src="mark.svg" width="34" height="34" alt="">KrissirK777</a>
+  <nav aria-label="主导航"><a href="#projects">作品</a><a href="#lab">交互演示</a><a href="https://github.com/KrissirK777/ai-study-projects">GitHub ↗</a></nav>
+</header>
+<main id="home">
+  <section class="hero" aria-label="项目概览">
+    <div class="intro">
+      <h1>从听懂一节课，<br>到查证每句话。</h1>
+      <p>我为英文授课场景做了两款 AI 工具。<br>上课时，跟着双语字幕追问。<br>复习时，带着问题回到课件原文。</p>
+      <div class="actions"><a class="solid" href="#lab"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3L16 10 5 17Z" fill="currentColor"/></svg>试试引文校验</a><a href="#projects">浏览作品 ↓</a></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <img class="back" src="StudyPilot.png" alt="">
+      <img class="front" src="LectureMate.png" alt="">
+    </div>
+  </section>
+
+  <div id="projects">
+    <article id="studypilot">
+      <div class="story">
+        <h2>StudyPilot</h2>
+        <p class="tech">Node.js / Ollama / Windows</p>
+        <h3>这句话在课件的哪一页？</h3>
+        <p>把 Moodle 通知和作业截止时间放在同一页。复习时，输入问题就能查找 PDF、PPTX 和 Word 里的相关段落。</p>
+        <p>程序只重新解析发生变化的文件。回答问题时，本地模型从候选原句中选编号，程序再取回原文。模型不可用时，仍能直接查阅检索片段。</p>
+        <a href="#lab">体验引用校验</a>
+      </div>
+      <a href="StudyPilot.png" class="shot" aria-label="放大 StudyPilot 截图"><img src="StudyPilot.png" alt="StudyPilot 演示数据，近期作业与截止时间、通知并排显示"><span>放大截图 ⤢</span></a>
+    </article>
+    <article id="lecturemate">
+      <div class="story">
+        <h2>LectureMate</h2>
+        <p class="tech">Python / faster-whisper / Ollama</p>
+        <h3>老师讲到下一页，我还卡在上一句。</h3>
+        <p>点选没听懂的字幕，问题就跟着那句话走。即使新字幕不断出现，追问时也能对照刚才的原句。错过一段时，点「我走神了」回顾最近五分钟。</p>
+        <p>本地语音识别每隔约 6 至 12 秒处理一段，翻译时参考课程术语。长课分段总结，修改转写后只更新受影响的部分和总摘要。</p>
+        <details><summary>看一个课堂例子</summary><p>讲到确定性有限自动机时，选中「空串的长度为零」提问。读空串不会消耗任何输入符号，自动机停留在初始状态。因此，初始状态本身是接受状态时，空串才会被接受。</p></details>
+      </div>
+      <a href="LectureMate.png" class="shot" aria-label="放大 LectureMate 截图"><img src="LectureMate.png" alt="LectureMate 示例课堂，双语字幕与自动机示意图旁的提问区"><span>放大截图 ⤢</span></a>
+    </article>
+  </div>
+
+  <section id="lab">
+    <div class="story">
+      <h2>只改一个词，<br>引文还成立吗？</h2>
+      <p>点「填入原句」，再把第一处 <b>first</b> 换成 <b>last</b>。句子读起来很通顺，意思却变了。这里用 StudyPilot 的校验逻辑检查这句话能否在指定原文中找到。</p>
+      <p>浏览器和 Node.js 脚本共用同一个函数。匹配时忽略大小写和多余空白，保留标点。匹配通过只说明引文存在，解读仍需核实。</p>
+      <a href="https://github.com/KrissirK777/ai-study-projects/blob/main/verify.mjs">查看 Node.js 脚本 ↗</a>
+    </div>
+    <div class="editor">
+      <strong>课件原文</strong>
+      <blockquote lang="en">A queue follows first in, first out.</blockquote>
+      <label for="quote">待核对的引文</label>
+      <textarea id="quote" rows="2" lang="en" spellcheck="false" maxlength="400">A queue follows last in, first out.</textarea>
+      <div class="presets"><button id="correct">填入原句</button><button id="wrong">改一个词</button></div>
+      <output for="quote" aria-live="polite">正在载入校验模块…</output>
+      <small>可直接编辑引文，输入内容只在浏览器内处理。</small>
+    </div>
+  </section>
+</main>
+<footer><span>KrissirK777 的个人项目，开发时使用了 AI 编程工具。<br>截图采用演示数据，完整应用在 Windows 本机运行。</span><a href="#home">回到顶部 ↑</a></footer>
+<dialog aria-label="产品截图"><form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form><img alt=""></dialog>
+<script type="module" src="page.js"></script>
+</body>
+</html>

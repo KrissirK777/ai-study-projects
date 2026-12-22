@@ -1,0 +1,10 @@
+{
+  "hits": [
+    { "text": "A queue follows first in, first out. A stack follows last in, first out." }
+  ],
+  "lines": [
+    { "n": 1, "text": "队列遵循先进先出原则。", "quote": "A queue follows first in, first out." },
+    { "n": 1, "text": "队列遵循后进先出原则。", "quote": "A queue follows last in, first out." },
+    { "n": 3, "text": "栈遵循后进先出原则。", "quote": "A stack follows last in, first out." }
+  ]
+}
